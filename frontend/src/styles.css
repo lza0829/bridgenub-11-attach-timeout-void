@@ -1,0 +1,139 @@
+:root {
+  --底: #12151c;
+  --板: #1a1f2b;
+  --纸: #e8edf5;
+  --墨: #10131a;
+  --次: #5c6a80;
+  --线: #c5cedc;
+  --冰: #7ec8e3;
+  --冰深: #2a8fb0;
+  --洋红: #d6408f;
+  --坞: #0e1118;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--墨);
+  background:
+    linear-gradient(120deg, rgba(126,200,227,0.12) 0 1px, transparent 1px 28px) 0 0 / 28px 28px,
+    linear-gradient(0deg, #dfe6f0, #edf1f7);
+}
+.壳 {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 200px;
+}
+.右坞 {
+  order: 2;
+  background: var(--坞);
+  color: #e8eef8;
+  border-left: 1px solid #243044;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.坞顶 { padding: 22px 16px 14px; border-bottom: 1px solid #243044; }
+.英标 {
+  font-family: Syne, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--冰);
+  opacity: 0.85;
+}
+.中标 {
+  font-family: Syne, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+}
+.坞脚 { margin-top: 10px; font-size: 11px; color: #8aa0b8; letter-spacing: 0.1em; }
+.坞导 { display: flex; flex-direction: column; padding: 10px 8px; gap: 2px; overflow: auto; }
+.坞导 a {
+  color: #9aadc4;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  border-right: 3px solid transparent;
+}
+.坞导 a.亮 {
+  color: #fff;
+  background: #1a2436;
+  border-right-color: var(--洋红);
+}
+.左区 { order: 1; min-width: 0; }
+.斜切 {
+  background:
+    linear-gradient(135deg, #151a24 0%, #1c2536 55%, #24324a 100%);
+  color: #f2f6fc;
+  padding: 34px 28px 28px;
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+  position: relative;
+}
+.斜切::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  top: 18%;
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgba(214,64,143,0.45);
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+.斜切 h1 {
+  margin: 0 0 8px;
+  font-family: Syne, sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.斜切 p { margin: 0; max-width: 40rem; color: #b7c7da; line-height: 1.55; }
+.主 { padding: 18px 22px 48px; max-width: 1080px; }
+.卡 {
+  background: #fbfcfe;
+  border: 1px solid var(--线);
+  border-radius: 4px 16px 4px 16px;
+  padding: 18px;
+  box-shadow: 8px 12px 0 rgba(18, 21, 28, 0.04);
+}
+.卡 h2 { margin: 0 0 8px; font-size: 20px; font-family: Syne, sans-serif; }
+.卡 p { margin: 0 0 14px; color: var(--次); line-height: 1.5; }
+.钮行 { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+button {
+  font: inherit; border: 1px solid var(--线); background: #fff; color: var(--墨);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; font-weight: 600;
+}
+button.主 { background: var(--洋红); border-color: var(--洋红); color: #fff; }
+button.次主 { background: var(--冰深); border-color: var(--冰深); color: #fff; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.格 { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.格 .项 {
+  background: linear-gradient(180deg, #f4f8fc, #eef3f9);
+  border: 1px solid var(--线);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.格 .项 span { color: var(--次); font-size: 12px; }
+.格 .项 b { display: block; font-size: 22px; margin-top: 4px; color: var(--冰深); }
+.表壳 { overflow: auto; border: 1px solid var(--线); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--线); text-align: left; }
+th { background: #eef3f9; color: var(--次); font-weight: 600; }
+.空 { color: var(--次); }
+.错 { color: #a33; white-space: pre-wrap; }
+.过 { color: #1a7a4c; font-weight: 700; }
+.漂 { color: var(--洋红); font-weight: 700; }
+@media (max-width: 860px) {
+  .壳 { grid-template-columns: 1fr; }
+  .右坞 { order: 0; height: auto; position: relative; border-left: 0; border-bottom: 1px solid #243044; }
+  .坞导 { flex-direction: row; overflow-x: auto; }
+  .坞导 a { border-right: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .坞导 a.亮 { border-bottom-color: var(--洋红); }
+}
