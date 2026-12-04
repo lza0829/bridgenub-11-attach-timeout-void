@@ -137,3 +137,46 @@ th { background: #eef3f9; color: var(--次); font-weight: 600; }
   .坞导 a { border-right: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
   .坞导 a.亮 { border-bottom-color: var(--洋红); }
 }
+
+/* ===== 挂缆超时作废：续挂键/新挂键分色分键；作废列/占用列分色可点验 ===== */
+.键行 .键 { font-weight: 800; letter-spacing: 0.04em; border-width: 2px; }
+button.键-续挂 { background: #c0392b; border-color: #c0392b; color: #fff; box-shadow: 0 3px 0 #8e2418; }
+button.键-续挂:hover:not(:disabled) { background: #a93226; }
+button.键-新挂 { background: #1a7a4c; border-color: #1a7a4c; color: #fff; box-shadow: 0 3px 0 #125a38; }
+button.键-新挂:hover { background: #15663f; }
+.红文 { color: #c0392b; }
+.绿文 { color: #1a7a4c; }
+.表题 { margin: 16px 0 8px; font-size: 16px; font-family: Syne, sans-serif; }
+.作废表 tbody tr { cursor: pointer; }
+.作废表 tbody tr.选中行 { background: #fdf0f6; outline: 2px solid var(--洋红); outline-offset: -2px; }
+.作废表 td.缆点 a { color: var(--冰深); font-weight: 700; text-decoration: underline; cursor: pointer; }
+[data-col="占用列"] { border-left: 3px solid rgba(183, 121, 31, 0.35); }
+[data-col="作废列"] { border-left: 3px solid rgba(214, 64, 143, 0.35); }
+.占列-占 { color: #b7791f; font-weight: 800; }
+.占列-清 { color: #1a7a4c; font-weight: 800; }
+.废列-有 { color: #d6408f; font-weight: 800; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+.废列-空 { color: #c0392b; font-weight: 800; }
+.废列-待 { color: var(--次); }
+.灯牌 { border-radius: 12px; padding: 14px 16px; margin: 6px 0 14px; border: 2px solid; }
+.灯牌.灯-红 { background: #fdecea; border-color: #c0392b; }
+.灯牌.灯-绿 { background: #e8f6ef; border-color: #1a7a4c; }
+.灯牌.灯-黄 { background: #fdf6e3; border-color: #b7791f; }
+.灯字 { font-size: 20px; font-weight: 800; font-family: Syne, sans-serif; }
+.灯-红 .灯字 { color: #c0392b; }
+.灯-绿 .灯字 { color: #1a7a4c; }
+.灯-黄 .灯字 { color: #b7791f; }
+.灯文 { margin: 6px 0; line-height: 1.6; color: var(--墨); }
+.灯细 { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--次); }
+.核验框, .样张框 {
+  margin: 10px 0; padding: 12px 14px; border: 1px dashed var(--线);
+  border-radius: 10px; background: #f7f9fd; font-size: 13px; line-height: 1.7;
+}
+.核验框 ul { margin: 6px 0 0; padding-left: 18px; }
+.样张行 { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; align-items: center; }
+.图例 { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; font-size: 12.5px; color: var(--次); }
+.图例项 { display: inline-flex; align-items: center; gap: 6px; }
+.点 { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.点续 { background: #c0392b; }
+.点新 { background: #1a7a4c; }
+.点占 { background: #b7791f; }
+.点废 { background: #d6408f; }

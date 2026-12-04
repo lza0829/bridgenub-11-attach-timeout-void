@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS 空桩 (
 
 def 演示清台(c) -> dict:
     初始化(c)
-    for t in ("拆缆账", "通断试", "挂缆单", "桥盘台", "对端口", "网域袋"):
+    for t in ("作废回执", "超时挂票", "拆缆账", "通断试", "挂缆单", "桥盘台", "对端口", "网域袋"):
         c.execute(f"DELETE FROM {t}")
     ts = 现在()
     c.execute(

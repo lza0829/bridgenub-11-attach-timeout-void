@@ -1,5 +1,6 @@
 from app.db import 连接
 from app.modules import 桥纽栈
+from app.modules import 挂缆超时作废
 
 空桩说明 = {
     "对端半截回滚": "空桩待实装",
@@ -12,7 +13,7 @@ from app.modules import 桥纽栈
     "桥口容量闸": "空桩待实装",
     "维护冻挂写": "空桩待实装",
     "邻域挂缆禁串": "空桩待实装",
-    "挂缆超时作废": "空桩待实装",
+    "挂缆超时作废": "已实装：料头短超时80ms；归零原子作废出「废回」三齐，占用清；续挂红、新挂绿；扫描/续挂同窗CAS对撞",
     "桥哈希对拍": "空桩待实装",
     "只读口禁升": "空桩待实装",
     "扇出宽度闸": "空桩待实装",
@@ -30,14 +31,21 @@ def 初始化库() -> None:
     c = 连接()
     try:
         桥纽栈.初始化(c)
+        挂缆超时作废.初始化作废(c)
         for 名, 说明 in 空桩说明.items():
             c.execute(
                 "INSERT OR IGNORE INTO 空桩(名,说明,态) VALUES(?,?,?)",
                 (名, 说明, "空"),
             )
+        c.execute(
+            "UPDATE 空桩 SET 说明=?, 态='实' WHERE 名='挂缆超时作废'",
+            (空桩说明["挂缆超时作废"],),
+        )
         if c.execute("SELECT COUNT(*) FROM 网域袋").fetchone()[0] == 0:
             桥纽栈.演示清台(c)
         else:
             c.commit()
+        # 拉起即核验残回/占用（不补假回执）
+        挂缆超时作废.拉起核验(c)
     finally:
         c.close()
